@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="preview-pane" id="preview">
+            <div class="preview-content">
+                <h1>Welcome to Markdown Editor</h1>
+                <p>Start typing in the editor below to see your markdown rendered here.</p>
+            </div>
+        </div>
+        
+        <div class="resize-handle" id="resizeHandle"></div>
+        
+        <div class="editor-pane" id="editorPane">
+            <textarea 
+                id="markdownInput" 
+                placeholder="Enter your markdown here...
+                
+Try these:
+# Heading 1
+## Heading 2
+**bold text**
+*italic text*
+- List item
+[Link](https://example.com)
+`code`
+"
+            ></textarea>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

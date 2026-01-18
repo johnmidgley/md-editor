@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+.preview-pane {
+    flex: 1;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.preview-content {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Markdown styling */
+.preview-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 0.5em;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.3em;
+}
+
+.preview-content h2 {
+    font-size: 2em;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    color: #34495e;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.3em;
+}
+
+.preview-content h3 {
+    font-size: 1.5em;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    color: #34495e;
+}
+
+.preview-content h4,
+.preview-content h5,
+.preview-content h6 {
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+    color: #34495e;
+}
+
+.preview-content p {
+    line-height: 1.7;
+    margin-bottom: 1em;
+    color: #333;
+}
+
+.preview-content a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.preview-content a:hover {
+    text-decoration: underline;
+}
+
+.preview-content ul,
+.preview-content ol {
+    margin-left: 2em;
+    margin-bottom: 1em;
+    line-height: 1.7;
+}
+
+.preview-content li {
+    margin-bottom: 0.3em;
+}
+
+.preview-content code {
+    background-color: #f4f4f4;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    color: #e74c3c;
+}
+
+.preview-content pre {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 1em;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin-bottom: 1em;
+}
+
+.preview-content pre code {
+    background-color: transparent;
+    padding: 0;
+    color: #ecf0f1;
+}
+
+.preview-content blockquote {
+    border-left: 4px solid #3498db;
+    padding-left: 1em;
+    margin: 1em 0;
+    color: #555;
+    font-style: italic;
+}
+
+.preview-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 1em;
+}
+
+.preview-content table th,
+.preview-content table td {
+    border: 1px solid #ddd;
+    padding: 0.75em;
+    text-align: left;
+}
+
+.preview-content table th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+.preview-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin: 1em 0;
+}
+
+.preview-content hr {
+    border: none;
+    border-top: 2px solid #e0e0e0;
+    margin: 2em 0;
+}
+
+/* Resize handle */
+.resize-handle {
+    height: 8px;
+    background-color: #e0e0e0;
+    cursor: ns-resize;
+    position: relative;
+    transition: background-color 0.2s;
+}
+
+.resize-handle:hover {
+    background-color: #3498db;
+}
+
+.resize-handle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 4px;
+    background-color: #95a5a6;
+    border-radius: 2px;
+}
+
+/* Editor pane */
+.editor-pane {
+    height: 300px;
+    min-height: 150px;
+    max-height: 80vh;
+    background-color: #2c3e50;
+    display: flex;
+}
+
+#markdownInput {
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    border: none;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+}
+
+#markdownInput::placeholder {
+    color: #95a5a6;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
