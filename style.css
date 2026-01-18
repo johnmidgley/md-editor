@@ -31,6 +31,51 @@ body {
     margin: 0 auto;
 }
 
+/* Cursor position indicator */
+.cursor-indicator {
+    position: relative;
+    background-color: #e3f2fd !important;
+    border-left: 4px solid #3498db !important;
+    padding-left: 1em !important;
+    margin-left: -1em;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.cursor-indicator::before {
+    content: '✎';
+    position: absolute;
+    left: -0.5em;
+    top: 0;
+    color: #3498db;
+    font-size: 1.2em;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Special handling for code blocks with cursor indicator */
+pre.cursor-indicator {
+    background-color: #2c3e50 !important;
+    border: 3px solid #3498db !important;
+    border-left: 6px solid #3498db !important;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+pre.cursor-indicator::before {
+    color: #3498db;
+    background-color: rgba(52, 152, 219, 0.2);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
 /* Markdown styling */
 .preview-content h1 {
     font-size: 2.5em;

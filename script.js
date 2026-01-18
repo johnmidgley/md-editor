@@ -27,10 +27,79 @@ function updatePreview() {
         const htmlContent = marked.parse(markdownText);
         preview.innerHTML = `<div class="preview-content">${htmlContent}</div>`;
     }
+    
+    // Update cursor indicator after rendering
+    updateCursorIndicator();
+}
+
+// Function to get current line number in textarea
+function getCurrentLineNumber() {
+    const text = markdownInput.value;
+    const cursorPos = markdownInput.selectionStart;
+    const textBeforeCursor = text.substring(0, cursorPos);
+    const lineNumber = textBeforeCursor.split('\n').length;
+    return lineNumber;
+}
+
+// Function to map line number to rendered element
+function updateCursorIndicator() {
+    const previewContent = document.querySelector('.preview-content');
+    if (!previewContent) return;
+    
+    // Remove previous indicator
+    const previousIndicator = previewContent.querySelector('.cursor-indicator');
+    if (previousIndicator) {
+        previousIndicator.classList.remove('cursor-indicator');
+    }
+    
+    // Get markdown text and current line
+    const text = markdownInput.value;
+    if (!text.trim()) return;
+    
+    const currentLine = getCurrentLineNumber();
+    const lines = text.split('\n');
+    
+    // Find which block the cursor is in by counting non-empty line groups
+    let lineCount = 0;
+    let blockIndex = 0;
+    let inBlock = false;
+    
+    for (let i = 0; i < lines.length && i < currentLine; i++) {
+        const line = lines[i].trim();
+        
+        if (line.length > 0) {
+            if (!inBlock) {
+                blockIndex++;
+                inBlock = true;
+            }
+        } else {
+            inBlock = false;
+        }
+    }
+    
+    // Get all block-level elements in preview
+    const blockElements = previewContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, table, hr');
+    
+    if (blockElements.length > 0 && blockIndex > 0) {
+        const targetIndex = Math.min(blockIndex - 1, blockElements.length - 1);
+        const targetElement = blockElements[targetIndex];
+        
+        if (targetElement) {
+            targetElement.classList.add('cursor-indicator');
+            
+            // Scroll the preview to show the indicator
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
 }
 
 // Listen for input events
 markdownInput.addEventListener('input', updatePreview);
+
+// Listen for cursor position changes
+markdownInput.addEventListener('click', updateCursorIndicator);
+markdownInput.addEventListener('keyup', updateCursorIndicator);
+markdownInput.addEventListener('selectionchange', updateCursorIndicator);
 
 // Resize functionality
 let isResizing = false;
