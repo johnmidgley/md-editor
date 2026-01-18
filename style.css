@@ -40,29 +40,12 @@ body {
     border-radius: 4px;
 }
 
-.cursor-indicator::before {
-    content: '✎';
-    position: absolute;
-    left: -0.5em;
-    top: 0;
-    color: #3498db;
-    font-size: 1.2em;
-    animation: pulse 2s ease-in-out infinite;
-}
-
 /* Special handling for code blocks with cursor indicator */
 pre.cursor-indicator {
     background-color: #2c3e50 !important;
     border: 3px solid #3498db !important;
     border-left: 6px solid #3498db !important;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-}
-
-pre.cursor-indicator::before {
-    color: #3498db;
-    background-color: rgba(52, 152, 219, 0.2);
-    padding: 0.2em 0.4em;
-    border-radius: 3px;
 }
 
 @keyframes pulse {
@@ -155,6 +138,27 @@ pre.cursor-indicator::before {
     background-color: transparent;
     padding: 0;
     color: #ecf0f1;
+}
+
+.preview-content .latex-block {
+    background-color: #ffffff;
+    padding: 1.5em;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin-bottom: 1em;
+    border: 1px solid #e0e0e0;
+    text-align: center;
+}
+
+.preview-content .latex-block .katex {
+    font-size: 1.2em;
+}
+
+.preview-content .latex-block.cursor-indicator {
+    background-color: #e3f2fd !important;
+    border: 3px solid #3498db !important;
+    border-left: 6px solid #3498db !important;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
 }
 
 .preview-content blockquote {

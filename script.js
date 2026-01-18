@@ -12,6 +12,48 @@ const preview = document.getElementById('preview');
 const resizeHandle = document.getElementById('resizeHandle');
 const editorPane = document.getElementById('editorPane');
 
+// Function to render LaTeX blocks
+function renderLatexBlocks(html) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    
+    // Find all code blocks
+    const codeBlocks = doc.querySelectorAll('pre code');
+    
+    codeBlocks.forEach(codeBlock => {
+        const classes = codeBlock.className;
+        
+        // Check if it's a latex code block
+        if (classes.includes('language-latex')) {
+            const latexCode = codeBlock.textContent;
+            const preElement = codeBlock.parentElement;
+            
+            // Create a div for the rendered LaTeX
+            const latexDiv = doc.createElement('div');
+            latexDiv.className = 'latex-block';
+            
+            try {
+                // Render the LaTeX
+                katex.render(latexCode, latexDiv, {
+                    displayMode: true,
+                    throwOnError: false,
+                    errorColor: '#cc0000',
+                    trust: true
+                });
+                
+                // Replace the pre element with the rendered LaTeX
+                preElement.replaceWith(latexDiv);
+            } catch (e) {
+                // If rendering fails, show error
+                latexDiv.innerHTML = `<span style="color: #cc0000;">LaTeX Error: ${e.message}</span>`;
+                preElement.replaceWith(latexDiv);
+            }
+        }
+    });
+    
+    return doc.body.innerHTML;
+}
+
 // Function to update preview
 function updatePreview() {
     const markdownText = markdownInput.value;
@@ -24,7 +66,8 @@ function updatePreview() {
             </div>
         `;
     } else {
-        const htmlContent = marked.parse(markdownText);
+        let htmlContent = marked.parse(markdownText);
+        htmlContent = renderLatexBlocks(htmlContent);
         preview.innerHTML = `<div class="preview-content">${htmlContent}</div>`;
     }
     
@@ -77,8 +120,8 @@ function updateCursorIndicator() {
         }
     }
     
-    // Get all block-level elements in preview
-    const blockElements = previewContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, table, hr');
+    // Get all block-level elements in preview (including LaTeX blocks)
+    const blockElements = previewContent.querySelectorAll('h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, table, hr, .latex-block');
     
     if (blockElements.length > 0 && blockIndex > 0) {
         const targetIndex = Math.min(blockIndex - 1, blockElements.length - 1);
