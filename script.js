@@ -87,8 +87,21 @@ function updateCursorIndicator() {
         if (targetElement) {
             targetElement.classList.add('cursor-indicator');
             
-            // Scroll the preview to show the indicator
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            // Scroll the page to show the indicator, vertically centered
+            // Calculate position to center the element, accounting for fixed editor at bottom
+            const elementRect = targetElement.getBoundingClientRect();
+            const editorHeight = editorPane.offsetHeight + resizeHandle.offsetHeight;
+            const availableHeight = window.innerHeight - editorHeight;
+            const elementTop = elementRect.top + window.scrollY;
+            const elementHeight = elementRect.height;
+            
+            // Center the element in the available viewport space
+            const scrollTarget = elementTop - (availableHeight / 2) + (elementHeight / 2);
+            
+            window.scrollTo({
+                top: scrollTarget,
+                behavior: 'smooth'
+            });
         }
     }
 }
@@ -126,6 +139,8 @@ document.addEventListener('mousemove', (e) => {
     
     if (newHeight >= minHeight && newHeight <= maxHeight) {
         editorPane.style.height = newHeight + 'px';
+        resizeHandle.style.bottom = newHeight + 'px';
+        document.body.style.paddingBottom = (newHeight + 8) + 'px';
     }
 });
 
